@@ -643,6 +643,55 @@
   .controls.on-dark .nav-sep { background: rgba(127, 214, 168, 0.25); }
   .controls #fsBtn { font-size: 14px; width: 30px; }
 
+  /* ---------- Added visual panels (Slides 06, 10, 12, 13, 14, 15) ---------- */
+  .viz {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    margin-top: 12px;
+  }
+  .viz > svg { width: 100%; height: auto; max-height: 100%; display: block; }
+
+  .tech-strip.compact { margin-top: 10px; padding: 10px 16px; }
+  .tech-strip.compact h3 { font-size: 14px !important; margin-bottom: 2px !important; }
+  .tech-strip.compact .tech-row { margin-top: 5px; }
+  .tech-strip.compact .tech-row + .tech-row { margin-top: 6px; }
+  .tech-strip.compact .chip { padding: 3px 9px; font-size: 12px; }
+  .tech-strip.compact .tech-lbl { min-width: 118px; font-size: 11px; }
+
+  .t-compact { font-size: 14.5px; }
+  .t-compact th, .t-compact td { padding: 8px 12px; }
+
+  /* Terminal / report card (Slide 14) */
+  .terminal {
+    margin-top: 10px;
+    background: #072619;
+    border: 1px solid #12543a;
+    border-radius: 12px;
+    box-shadow: 0 8px 22px rgba(7, 38, 25, 0.22);
+    overflow: hidden;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  .terminal-bar {
+    display: flex; align-items: center; gap: 6px;
+    padding: 7px 12px; background: #0b3d2c; border-bottom: 1px solid #12543a;
+  }
+  .terminal-bar .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .terminal-bar .d1 { background: #ff5f57; }
+  .terminal-bar .d2 { background: #febc2e; }
+  .terminal-bar .d3 { background: #28c840; }
+  .terminal-title { margin-left: 8px; font-size: 11px; color: #9fd8bb; letter-spacing: 0.4px; }
+  .terminal pre {
+    margin: 0; padding: 9px 14px 11px; font-size: 11.5px; line-height: 1.5;
+    color: #d9f2e5; white-space: pre-wrap;
+  }
+  .terminal .ok { color: #7fd6a8; font-weight: 700; }
+  .terminal .warn { color: #f0c674; }
+  .terminal .dim { color: #7fa995; }
+  .terminal .cmd { color: #ffffff; font-weight: 600; }
+
   /* ---------- Responsive ---------- */
   @media (max-width: 900px) {
     .slide { padding: 26px 20px 76px; }
@@ -868,23 +917,126 @@
 <section class="slide">
   <div class="kicker">System Design</div>
   <h2>Main Design Decisions</h2>
-  <div class="grid g2">
-    <div class="card">
-      <h3>Why checkers, not GPS</h3>
-      <ul>
-        <li>No hardware to buy or install.</li>
-        <li>Can start right now.</li>
-        <li>Checkers also count seated and standing passengers.</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>Why this structure</h3>
-      <ul>
-        <li>One language (TypeScript) for all parts.</li>
-        <li>Backend code is split into routes, controller, service and model.</li>
-        <li>Raw counts are kept for 1 year. Summaries are kept forever.</li>
-      </ul>
-    </div>
+  <div class="viz">
+    <svg viewBox="0 0 1156 530" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Comparison of human checkers versus bus GPS hardware, and the four-layer request path">
+      <defs>
+        <filter id="s6sh" x="-8%" y="-8%" width="116%" height="120%">
+          <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#0b3d2c" flood-opacity="0.10"/>
+        </filter>
+        <linearGradient id="s6gchosen" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#0b3d2c"/><stop offset="1" stop-color="#13794f"/>
+        </linearGradient>
+        <linearGradient id="s6galt" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#5f6b65"/><stop offset="1" stop-color="#8a6a3a"/>
+        </linearGradient>
+      </defs>
+
+      <!-- ===== LEFT: human checkers ===== -->
+      <g filter="url(#s6sh)">
+        <rect x="0" y="0" width="562" height="300" rx="16" fill="#ffffff" stroke="#d7e5dd"/>
+        <rect x="10" y="10" width="542" height="56" rx="11" fill="url(#s6gchosen)"/>
+        <text x="30" y="45" font-size="16" font-weight="800" fill="#ffffff" letter-spacing="0.6">HUMAN CHECKERS</text>
+        <rect x="418" y="23" width="122" height="28" rx="14" fill="rgba(127,214,168,0.20)" stroke="#7fd6a8"/>
+        <text x="479" y="42" font-size="11" font-weight="700" fill="#d6f5e5" text-anchor="middle" letter-spacing="0.6">CHOSEN · v1.0</text>
+
+        <circle cx="38" cy="104" r="11" fill="#e3f5ec" stroke="#8fd3b0"/>
+        <path d="M33 104 l4 4 l7 -8" fill="none" stroke="#13794f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="60" y="101" font-size="12.5" font-weight="700" fill="#5d6e66" letter-spacing="1.1">HARDWARE COST</text>
+        <text x="60" y="119" font-size="15" font-weight="700" fill="#0b3d2c">৳0 capex — use existing phones</text>
+
+        <line x1="28" y1="137" x2="534" y2="137" stroke="#e6efe9"/>
+        <circle cx="38" cy="162" r="11" fill="#e3f5ec" stroke="#8fd3b0"/>
+        <path d="M33 162 l4 4 l7 -8" fill="none" stroke="#13794f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="60" y="159" font-size="12.5" font-weight="700" fill="#5d6e66" letter-spacing="1.1">SETUP TIME</text>
+        <text x="60" y="177" font-size="15" font-weight="700" fill="#0b3d2c">Days — roster + phones, no install</text>
+
+        <line x1="28" y1="195" x2="534" y2="195" stroke="#e6efe9"/>
+        <circle cx="38" cy="220" r="11" fill="#e3f5ec" stroke="#8fd3b0"/>
+        <path d="M33 220 l4 4 l7 -8" fill="none" stroke="#13794f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="60" y="217" font-size="12.5" font-weight="700" fill="#5d6e66" letter-spacing="1.1">CROWD COUNTING</text>
+        <text x="60" y="235" font-size="15" font-weight="700" fill="#0b3d2c">Seated + standing occupancy captured</text>
+
+        <line x1="28" y1="253" x2="534" y2="253" stroke="#e6efe9"/>
+        <circle cx="38" cy="276" r="11" fill="#e3f5ec" stroke="#8fd3b0"/>
+        <path d="M33 276 l4 4 l7 -8" fill="none" stroke="#13794f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="60" y="273" font-size="12.5" font-weight="700" fill="#5d6e66" letter-spacing="1.1">POSITION DATA</text>
+        <text x="60" y="289" font-size="13.5" font-weight="700" fill="#13794f">At geofenced checkpoints · works with fragmented operators</text>
+      </g>
+
+      <!-- ===== RIGHT: GPS hardware ===== -->
+      <g filter="url(#s6sh)">
+        <rect x="594" y="0" width="562" height="300" rx="16" fill="#ffffff" stroke="#d7e5dd"/>
+        <rect x="604" y="10" width="542" height="56" rx="11" fill="url(#s6galt)"/>
+        <text x="624" y="45" font-size="16" font-weight="800" fill="#ffffff" letter-spacing="0.6">BUS GPS HARDWARE</text>
+        <rect x="1012" y="23" width="122" height="28" rx="14" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.45)"/>
+        <text x="1073" y="42" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0.6">ALTERNATIVE</text>
+
+        <circle cx="632" cy="104" r="11" fill="#fdf1dd" stroke="#e0b268"/>
+        <path d="M632 98 v8 M632 111 v1" stroke="#b7791f" stroke-width="2.2" stroke-linecap="round"/>
+        <text x="654" y="101" font-size="12.5" font-weight="700" fill="#5d6e66" letter-spacing="1.1">HARDWARE COST</text>
+        <text x="654" y="119" font-size="15" font-weight="700" fill="#3f4a45">High capex per bus + installation</text>
+
+        <line x1="622" y1="137" x2="1128" y2="137" stroke="#e6efe9"/>
+        <circle cx="632" cy="162" r="11" fill="#fdf1dd" stroke="#e0b268"/>
+        <path d="M632 156 v8 M632 169 v1" stroke="#b7791f" stroke-width="2.2" stroke-linecap="round"/>
+        <text x="654" y="159" font-size="12.5" font-weight="700" fill="#5d6e66" letter-spacing="1.1">SETUP TIME</text>
+        <text x="654" y="177" font-size="15" font-weight="700" fill="#3f4a45">Months — hardware, permits, power</text>
+
+        <line x1="622" y1="195" x2="1128" y2="195" stroke="#e6efe9"/>
+        <circle cx="632" cy="220" r="11" fill="#fdf1dd" stroke="#e0b268"/>
+        <path d="M632 214 v8 M632 227 v1" stroke="#b7791f" stroke-width="2.2" stroke-linecap="round"/>
+        <text x="654" y="217" font-size="12.5" font-weight="700" fill="#5d6e66" letter-spacing="1.1">CROWD COUNTING</text>
+        <text x="654" y="235" font-size="15" font-weight="700" fill="#3f4a45">Not captured — needs extra sensors</text>
+
+        <line x1="622" y1="253" x2="1128" y2="253" stroke="#e6efe9"/>
+        <circle cx="632" cy="276" r="11" fill="#fdf1dd" stroke="#e0b268"/>
+        <path d="M632 270 v8 M632 283 v1" stroke="#b7791f" stroke-width="2.2" stroke-linecap="round"/>
+        <text x="654" y="273" font-size="12.5" font-weight="700" fill="#5d6e66" letter-spacing="1.1">POSITION DATA</text>
+        <text x="654" y="289" font-size="13.5" font-weight="700" fill="#8a5a2b">Continuous — only when online &amp; maintained</text>
+      </g>
+
+      <!-- ===== Verdict banner ===== -->
+      <rect x="0" y="316" width="1156" height="40" rx="10" fill="#0b3d2c"/>
+      <text x="24" y="341" font-size="11" font-weight="800" fill="#7fd6a8" letter-spacing="1.6">PILOT VERDICT</text>
+      <text x="156" y="341" font-size="13.5" fill="#eaf7f0">Same ETA signal without capital cost — GPS remains the funded v3 path.</text>
+      <text x="1132" y="341" font-size="11.5" font-weight="700" fill="#7fd6a8" text-anchor="end">No operator hardware</text>
+
+      <!-- ===== Layered architecture strip ===== -->
+      <g filter="url(#s6sh)">
+        <rect x="0" y="372" width="1156" height="150" rx="16" fill="#ffffff" stroke="#d7e5dd"/>
+      </g>
+      <text x="24" y="400" font-size="11" font-weight="800" fill="#13794f" letter-spacing="1.6">REQUEST PATH THROUGH 4 LAYERS</text>
+      <text x="24" y="421" font-size="11.5" fill="#5d6e66">Thin controller, business rules in the service, persistence in the model — one TypeScript codebase.</text>
+
+      <rect x="24" y="438" width="210" height="62" rx="10" fill="#f4f8f6" stroke="#c3dfd0"/>
+      <text x="40" y="463" font-size="14" font-weight="800" fill="#0b3d2c">Routes</text>
+      <text x="40" y="482" font-size="10.5" fill="#5d6e66">guards · Zod schema · rate limit</text>
+
+      <rect x="262" y="438" width="210" height="62" rx="10" fill="#f4f8f6" stroke="#c3dfd0"/>
+      <text x="278" y="463" font-size="14" font-weight="800" fill="#0b3d2c">Controller</text>
+      <text x="278" y="482" font-size="10.5" fill="#5d6e66">HTTP adapter · response envelope</text>
+
+      <rect x="500" y="438" width="210" height="62" rx="10" fill="#e3f5ec" stroke="#8fd3b0"/>
+      <text x="516" y="463" font-size="14" font-weight="800" fill="#0b3d2c">Service</text>
+      <text x="516" y="482" font-size="10.5" fill="#3f6b56">geofence · capacity · ETA · audit</text>
+
+      <rect x="738" y="438" width="210" height="62" rx="10" fill="#f4f8f6" stroke="#c3dfd0"/>
+      <text x="754" y="463" font-size="14" font-weight="800" fill="#0b3d2c">Model</text>
+      <text x="754" y="482" font-size="10.5" fill="#5d6e66">Mongoose · indexes · validators</text>
+
+      <g stroke="#13794f" stroke-width="2" fill="none" stroke-linecap="round">
+        <path d="M236 469 h20"/><path d="M474 469 h20"/><path d="M712 469 h20"/>
+      </g>
+      <g fill="#13794f">
+        <path d="M256 469 l-7 -4 v8 z"/><path d="M494 469 l-7 -4 v8 z"/><path d="M732 469 l-7 -4 v8 z"/>
+      </g>
+
+      <circle cx="1000" cy="469" r="24" fill="#0b3d2c"/>
+      <text x="1000" y="475" font-size="14" font-weight="800" fill="#7fd6a8" text-anchor="middle">TS</text>
+      <text x="1034" y="464" font-size="13" font-weight="700" fill="#0b3d2c">TypeScript</text>
+      <text x="1034" y="480" font-size="10.5" fill="#5d6e66">shared types</text>
+      <text x="1034" y="494" font-size="10.5" fill="#5d6e66">end to end</text>
+    </svg>
   </div>
   <div class="pageno"><span><b>06</b> / 17</span><span class="bar"><i style="width:35.3%"></i></span></div>
 </section>
@@ -1249,25 +1401,137 @@
 <section class="slide">
   <div class="kicker">Implementation</div>
   <h2>What We Built</h2>
-  <div class="stats" style="margin-bottom:16px">
+  <div class="stats" style="margin-bottom:12px">
     <div class="card"><div class="stat">53</div><div class="stat-label">API routes</div></div>
     <div class="card"><div class="stat">11</div><div class="stat-label">backend modules</div></div>
     <div class="card"><div class="stat">3</div><div class="stat-label">apps (2 phone, 1 web)</div></div>
     <div class="card"><div class="stat">16</div><div class="stat-label">database collections</div></div>
   </div>
-  <div class="grid g2">
-    <div class="card">
-      <h3>Backend</h3>
-      <p>Login, bus tracking, counts, complaints, reports and a daily summary job.</p>
-    </div>
-    <div class="card">
-      <h3>Apps</h3>
-      <p>Passenger app (English and Bangla). Checker app that works offline and syncs later. Web portal for government and bus owners.</p>
-    </div>
+
+  <div class="viz">
+    <svg viewBox="0 0 1156 370" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="System snapshot: three client apps, eleven backend modules across 53 routes, and sixteen MongoDB collections">
+      <defs>
+        <filter id="s10sh" x="-8%" y="-8%" width="116%" height="120%">
+          <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#0b3d2c" flood-opacity="0.09"/>
+        </filter>
+        <linearGradient id="s10api" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#0b3d2c"/><stop offset="1" stop-color="#13794f"/>
+        </linearGradient>
+      </defs>
+
+      <!-- ===== Clients ===== -->
+      <g filter="url(#s10sh)">
+        <rect x="0" y="0" width="252" height="370" rx="14" fill="#ffffff" stroke="#d7e5dd"/>
+      </g>
+      <text x="18" y="30" font-size="11" font-weight="800" fill="#13794f" letter-spacing="1.5">3 CLIENT APPS</text>
+
+      <g>
+        <rect x="14" y="44" width="224" height="92" rx="10" fill="#f4f8f6" stroke="#d7e5dd"/>
+        <circle cx="40" cy="72" r="16" fill="#0b3d2c"/>
+        <text x="40" y="77" font-size="12" font-weight="800" fill="#7fd6a8" text-anchor="middle">P</text>
+        <text x="64" y="68" font-size="13" font-weight="800" fill="#0b3d2c">Passenger App</text>
+        <text x="64" y="85" font-size="10.5" fill="#5d6e66">14 screens · EN + বাংলা</text>
+        <text x="64" y="101" font-size="10.5" fill="#5d6e66">React 18 · Capacitor 6</text>
+        <text x="64" y="119" font-size="10" font-weight="700" fill="#13794f">Android APK + mobile web</text>
+      </g>
+
+      <g>
+        <rect x="14" y="148" width="224" height="92" rx="10" fill="#f4f8f6" stroke="#d7e5dd"/>
+        <circle cx="40" cy="176" r="16" fill="#0b3d2c"/>
+        <text x="40" y="181" font-size="12" font-weight="800" fill="#7fd6a8" text-anchor="middle">C</text>
+        <text x="64" y="172" font-size="13" font-weight="800" fill="#0b3d2c">Checker App</text>
+        <text x="64" y="189" font-size="10.5" fill="#5d6e66">10 screens · 3-tap count</text>
+        <text x="64" y="205" font-size="10.5" fill="#5d6e66">Offline queue · geofence</text>
+        <text x="64" y="223" font-size="10" font-weight="700" fill="#13794f">Syncs when network returns</text>
+      </g>
+
+      <g>
+        <rect x="14" y="252" width="224" height="92" rx="10" fill="#f4f8f6" stroke="#d7e5dd"/>
+        <circle cx="40" cy="280" r="16" fill="#0b3d2c"/>
+        <text x="40" y="285" font-size="12" font-weight="800" fill="#7fd6a8" text-anchor="middle">A</text>
+        <text x="64" y="276" font-size="13" font-weight="800" fill="#0b3d2c">Admin Portal</text>
+        <text x="64" y="293" font-size="10.5" fill="#5d6e66">10 screens · government</text>
+        <text x="64" y="309" font-size="10.5" fill="#5d6e66">+ fleet-owner views</text>
+        <text x="64" y="327" font-size="10" font-weight="700" fill="#13794f">React 18 · Vite 5 · Recharts</text>
+      </g>
+
+      <!-- arrow 1 -->
+      <line x1="256" y1="185" x2="292" y2="185" stroke="#13794f" stroke-width="2" stroke-dasharray="6 4"/>
+      <path d="M300 185 l-9 -5 v10 z" fill="#13794f"/>
+      <text x="276" y="174" font-size="9" font-weight="700" fill="#13794f" text-anchor="middle">HTTPS</text>
+      <text x="276" y="203" font-size="9" fill="#5d6e66" text-anchor="middle">+ ID token</text>
+
+      <!-- ===== API ===== -->
+      <g filter="url(#s10sh)">
+        <rect x="304" y="0" width="574" height="370" rx="14" fill="#ffffff" stroke="#d7e5dd"/>
+      </g>
+      <rect x="304" y="0" width="574" height="58" rx="14" fill="url(#s10api)"/>
+      <rect x="304" y="40" width="574" height="18" fill="url(#s10api)"/>
+      <text x="326" y="27" font-size="15" font-weight="800" fill="#ffffff" letter-spacing="0.3">POTHE REST API</text>
+      <text x="326" y="46" font-size="10.5" fill="#bfe9d3">/api/v1 · Express 4 on Vercel · one success/error envelope</text>
+      <rect x="736" y="14" width="60" height="24" rx="12" fill="rgba(127,214,168,0.18)" stroke="#7fd6a8"/>
+      <text x="766" y="30" font-size="10.5" font-weight="700" fill="#d6f5e5" text-anchor="middle">53 routes</text>
+      <rect x="802" y="14" width="58" height="24" rx="12" fill="rgba(127,214,168,0.18)" stroke="#7fd6a8"/>
+      <text x="831" y="30" font-size="10.5" font-weight="700" fill="#d6f5e5" text-anchor="middle">11 mods</text>
+
+      <!-- 11 module chips: 3 cols x 4 rows -->
+      <g font-size="12" font-weight="700" fill="#0b3d2c">
+        <rect x="322" y="72" width="174" height="44" rx="9" fill="#f4f8f6" stroke="#c3dfd0"/><text x="338" y="99">users</text>
+        <rect x="504" y="72" width="174" height="44" rx="9" fill="#f4f8f6" stroke="#c3dfd0"/><text x="520" y="99">routes</text>
+        <rect x="686" y="72" width="174" height="44" rx="9" fill="#f4f8f6" stroke="#c3dfd0"/><text x="702" y="99">buses</text>
+
+        <rect x="322" y="124" width="174" height="44" rx="9" fill="#f4f8f6" stroke="#c3dfd0"/><text x="338" y="151">counts</text>
+        <rect x="504" y="124" width="174" height="44" rx="9" fill="#f4f8f6" stroke="#c3dfd0"/><text x="520" y="151">assignments</text>
+        <rect x="686" y="124" width="174" height="44" rx="9" fill="#f4f8f6" stroke="#c3dfd0"/><text x="702" y="151">discovery</text>
+
+        <rect x="322" y="176" width="174" height="44" rx="9" fill="#f4f8f6" stroke="#c3dfd0"/><text x="338" y="203">complaints</text>
+        <rect x="504" y="176" width="174" height="44" rx="9" fill="#f4f8f6" stroke="#c3dfd0"/><text x="520" y="203">owner</text>
+        <rect x="686" y="176" width="174" height="44" rx="9" fill="#e3f5ec" stroke="#8fd3b0"/><text x="702" y="203">government</text>
+
+        <rect x="322" y="228" width="174" height="44" rx="9" fill="#f4f8f6" stroke="#c3dfd0"/><text x="338" y="255">devices</text>
+        <rect x="504" y="228" width="174" height="44" rx="9" fill="#f4f8f6" stroke="#c3dfd0"/><text x="520" y="255">notifications</text>
+      </g>
+      <text x="322" y="300" font-size="10.5" fill="#5d6e66">Middleware: Firebase auth · RBAC · Zod validation · Mongo rate limit · request IDs</text>
+      <g font-size="9.5" font-weight="700" fill="#13794f">
+        <rect x="322" y="316" width="86" height="24" rx="12" fill="#e3f5ec"/><text x="365" y="332" text-anchor="middle">40+ indexes</text>
+        <rect x="416" y="316" width="78" height="24" rx="12" fill="#e3f5ec"/><text x="455" y="332" text-anchor="middle">2dsphere</text>
+        <rect x="502" y="316" width="86" height="24" rx="12" fill="#e3f5ec"/><text x="545" y="332" text-anchor="middle">365-day TTL</text>
+        <rect x="596" y="316" width="96" height="24" rx="12" fill="#e3f5ec"/><text x="644" y="332" text-anchor="middle">daily rollups</text>
+      </g>
+
+      <!-- arrow 2 -->
+      <line x1="882" y1="185" x2="900" y2="185" stroke="#13794f" stroke-width="2"/>
+      <path d="M908 185 l-9 -5 v10 z" fill="#13794f"/>
+
+      <!-- ===== Database ===== -->
+      <g filter="url(#s10sh)">
+        <rect x="912" y="0" width="244" height="370" rx="14" fill="#ffffff" stroke="#d7e5dd"/>
+      </g>
+      <text x="930" y="30" font-size="11" font-weight="800" fill="#13794f" letter-spacing="1.5">16 COLLECTIONS</text>
+      <text x="930" y="47" font-size="9.5" fill="#5d6e66">MongoDB Atlas · M0 · pothe</text>
+      <g font-size="10" fill="#3f4a45">
+        <circle cx="933" cy="66" r="2.5" fill="#13794f"/><text x="943" y="70">users</text>
+        <circle cx="933" cy="84" r="2.5" fill="#13794f"/><text x="943" y="88">routes</text>
+        <circle cx="933" cy="102" r="2.5" fill="#13794f"/><text x="943" y="106">checkpoints</text>
+        <circle cx="933" cy="120" r="2.5" fill="#13794f"/><text x="943" y="124">buses</text>
+        <circle cx="933" cy="138" r="2.5" fill="#13794f"/><text x="943" y="142">checkerAssignments</text>
+        <circle cx="933" cy="156" r="2.5" fill="#13794f"/><text x="943" y="160">passengerCounts</text>
+        <circle cx="933" cy="174" r="2.5" fill="#13794f"/><text x="943" y="178">busLatestStatus</text>
+        <circle cx="933" cy="192" r="2.5" fill="#13794f"/><text x="943" y="196">demandAggregates</text>
+        <circle cx="933" cy="210" r="2.5" fill="#13794f"/><text x="943" y="214">complaints</text>
+        <circle cx="933" cy="228" r="2.5" fill="#13794f"/><text x="943" y="232">auditLogs</text>
+        <circle cx="933" cy="246" r="2.5" fill="#13794f"/><text x="943" y="250">notifications</text>
+        <circle cx="933" cy="264" r="2.5" fill="#13794f"/><text x="943" y="268">routeSubscriptions</text>
+        <circle cx="933" cy="282" r="2.5" fill="#13794f"/><text x="943" y="286">deviceTokens</text>
+        <circle cx="933" cy="300" r="2.5" fill="#13794f"/><text x="943" y="304">idempotencyKeys</text>
+        <circle cx="933" cy="318" r="2.5" fill="#13794f"/><text x="943" y="322">etaCache</text>
+        <circle cx="933" cy="336" r="2.5" fill="#13794f"/><text x="943" y="340">rateLimits</text>
+      </g>
+    </svg>
   </div>
 
   <!-- Tech Stack & Development Tools Strip -->
-  <div class="tech-strip">
+  <div class="tech-strip compact">
     <h3 style="margin-bottom:4px;font-size:16px;color:var(--dark)">Tech Stack &amp; Development Tools</h3>
     <div class="tech-row">
       <span class="tech-lbl">Core Stack:</span>
@@ -1295,7 +1559,7 @@
   <div class="kicker">Implementation · Screenshots</div>
   <div class="ss-header">
     <h2>Live App &amp; Web Portal Screenshots</h2>
-    <div class="ss-toolbar" id="ssToolbar">
+    <div class="ss-toolbar" id="ssToolbar" style="display:none">
       <button type="button" class="ss-btn" id="btnLoadAll">📂 Load All 6 Screenshots</button>
       <button type="button" class="ss-btn primary" id="btnDownloadStandalone">💾 Download Standalone HTML</button>
     </div>
@@ -1355,48 +1619,48 @@
     <div>
       <div class="gallery-row-label">Web Portal (Government &amp; Bus Owners)</div>
       <div class="shot-grid">
-        <div class="shot-card" data-slot="3" data-hint="00-26-59" data-file="Screenshot From 2026-12-11 00-26-59.png" data-cap="Admin Portal – Overview Dashboard">
+        <div class="shot-card" data-slot="3" data-hint="admin_overview" data-file="web1.png" data-cap="Admin Portal – Overview Dashboard">
           <button type="button" class="shot-replace-btn" title="Replace screenshot">Replace</button>
           <div class="browser-frame">
             <div class="browser-dots"><span></span><span></span><span></span></div>
             <div class="browser-body">
-              <img class="shot-img" src="Screenshot From 2026-12-11 00-26-59.png" alt="Admin Portal – Overview Dashboard">
+              <img class="shot-img" src="web1.png" alt="Admin Portal – Overview Dashboard">
               <div class="shot-placeholder">
                 <div class="ph-icon">🖥️</div>
                 <div class="ph-cta">Click to select image</div>
-                <div class="ph-file">Screenshot From 2026-12-11 00-26-59.png</div>
+                <div class="ph-file">web1.png</div>
               </div>
             </div>
           </div>
           <div class="shot-cap">Admin Portal – Overview Dashboard</div>
         </div>
 
-        <div class="shot-card" data-slot="4" data-hint="00-27-48" data-file="Screenshot From 2026-12-11 00-27-48.png" data-cap="Admin Portal – Route &amp; Bus Management">
+        <div class="shot-card" data-slot="4" data-hint="admin_routes" data-file="web2.png" data-cap="Admin Portal – Route &amp; Bus Management">
           <button type="button" class="shot-replace-btn" title="Replace screenshot">Replace</button>
           <div class="browser-frame">
             <div class="browser-dots"><span></span><span></span><span></span></div>
             <div class="browser-body">
-              <img class="shot-img" src="Screenshot From 2026-12-11 00-27-48.png" alt="Admin Portal – Route &amp; Bus Management">
+              <img class="shot-img" src="web2.png" alt="Admin Portal – Route &amp; Bus Management">
               <div class="shot-placeholder">
                 <div class="ph-icon">🖥️</div>
                 <div class="ph-cta">Click to select image</div>
-                <div class="ph-file">Screenshot From 2026-12-11 00-27-48.png</div>
+                <div class="ph-file">web2.png</div>
               </div>
             </div>
           </div>
           <div class="shot-cap">Admin Portal – Route &amp; Bus Management</div>
         </div>
 
-        <div class="shot-card" data-slot="5" data-hint="00-28-20" data-file="Screenshot From 2026-12-11 00-28-20.png" data-cap="Admin Portal – Demand &amp; Complaints">
+        <div class="shot-card" data-slot="5" data-hint="admin_complaints" data-file="web3.png" data-cap="Admin Portal – Demand &amp; Complaints">
           <button type="button" class="shot-replace-btn" title="Replace screenshot">Replace</button>
           <div class="browser-frame">
             <div class="browser-dots"><span></span><span></span><span></span></div>
             <div class="browser-body">
-              <img class="shot-img" src="Screenshot From 2026-12-11 00-28-20.png" alt="Admin Portal – Demand &amp; Complaints">
+              <img class="shot-img" src="web3.png" alt="Admin Portal – Demand &amp; Complaints">
               <div class="shot-placeholder">
                 <div class="ph-icon">🖥️</div>
                 <div class="ph-cta">Click to select image</div>
-                <div class="ph-file">Screenshot From 2026-12-11 00-28-20.png</div>
+                <div class="ph-file">web3.png</div>
               </div>
             </div>
           </div>
@@ -1414,12 +1678,120 @@
   <div class="kicker">Implementation · Rules</div>
   <h2>Rules That Keep Data Correct</h2>
   <div class="grid g3">
-    <div class="card"><h3>Location check</h3><p>The checker must be near the bus stop.</p></div>
-    <div class="card"><h3>Full bus check</h3><p>Over 300% of capacity is rejected. Over 120% is saved and marked as unusual.</p></div>
-    <div class="card"><h3>Duplicate check</h3><p>If the same count is sent twice, it is saved only once.</p></div>
-    <div class="card"><h3>Edit time</h3><p>A checker can fix a mistake within 5 minutes. After that, only government can.</p></div>
-    <div class="card"><h3>Arrival estimate</h3><p>Uses travel time between stops and the traffic level.</p></div>
-    <div class="card"><h3>No internet</h3><p>The count is saved on the phone and sent when the internet returns.</p></div>
+    <div class="card"><h3>Location check</h3><p>The checker must be inside the stop's geofence.</p></div>
+    <div class="card"><h3>Full bus check</h3><p>Over 300% is rejected. Over 120% is saved and flagged.</p></div>
+    <div class="card"><h3>Duplicate check</h3><p>Same count sent twice is saved only once.</p></div>
+    <div class="card"><h3>Edit time</h3><p>Checker can fix within 5 minutes; then government only.</p></div>
+    <div class="card"><h3>Arrival estimate</h3><p>Travel time between stops plus traffic level.</p></div>
+    <div class="card"><h3>No internet</h3><p>Count is queued on the phone and synced later.</p></div>
+  </div>
+
+  <div class="viz">
+    <svg viewBox="0 0 1156 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Three validation rules: geofence radius check, capacity gauge with 120 percent anomaly and 300 percent rejection thresholds, and a five-minute edit window">
+      <defs>
+        <filter id="s12sh" x="-8%" y="-8%" width="116%" height="120%">
+          <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#0b3d2c" flood-opacity="0.09"/>
+        </filter>
+      </defs>
+
+      <!-- ===== Geofence ===== -->
+      <g filter="url(#s12sh)">
+        <rect x="0" y="0" width="368" height="300" rx="14" fill="#ffffff" stroke="#d7e5dd"/>
+      </g>
+      <text x="18" y="27" font-size="11" font-weight="800" fill="#13794f" letter-spacing="1.4">GEOFENCE RADIUS CHECK</text>
+      <text x="18" y="43" font-size="9.5" fill="#5d6e66">haversine distance vs checkpoint.radiusMeters</text>
+
+      <g stroke="#e6efe9" stroke-width="1">
+        <line x1="258" y1="62" x2="258" y2="252"/><line x1="318" y1="62" x2="318" y2="252"/>
+        <line x1="18" y1="90" x2="350" y2="90"/><line x1="18" y1="210" x2="350" y2="210"/><line x1="18" y1="240" x2="350" y2="240"/>
+      </g>
+      <circle cx="168" cy="158" r="80" fill="rgba(19,121,79,0.08)" stroke="#13794f" stroke-width="1.6" stroke-dasharray="6 5"/>
+      <line x1="168" y1="158" x2="228" y2="118" stroke="#13794f" stroke-width="1.2" stroke-dasharray="3 3"/>
+      <text x="207" y="128" font-size="9.5" font-weight="700" fill="#13794f">120 m</text>
+
+      <circle cx="168" cy="158" r="12" fill="#0b3d2c"/>
+      <circle cx="168" cy="158" r="4" fill="#7fd6a8"/>
+      <text x="168" y="186" font-size="9.5" font-weight="700" fill="#0b3d2c" text-anchor="middle">Bus stop</text>
+
+      <circle cx="143" cy="132" r="8" fill="#13794f" stroke="#ffffff" stroke-width="2"/>
+      <path d="M139.5 132 l2.7 2.7 l4.3 -5" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="143" y="116" font-size="9.5" font-weight="700" fill="#13794f" text-anchor="middle">inside</text>
+
+      <circle cx="276" cy="106" r="8" fill="#c0392b" stroke="#ffffff" stroke-width="2"/>
+      <path d="M273 103 l6 6 M279 103 l-6 6" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round"/>
+      <text x="276" y="90" font-size="9.5" font-weight="700" fill="#c0392b" text-anchor="middle">outside</text>
+
+      <rect x="18" y="260" width="332" height="26" rx="8" fill="#f4f8f6" stroke="#d7e5dd"/>
+      <text x="184" y="277" font-size="9.5" fill="#3f4a45" text-anchor="middle">Allowed 10–2000 m · seeded mostly 100–150 m · else 403</text>
+
+      <!-- ===== Capacity gauge ===== -->
+      <g filter="url(#s12sh)">
+        <rect x="392" y="0" width="392" height="300" rx="14" fill="#ffffff" stroke="#d7e5dd"/>
+      </g>
+      <text x="410" y="27" font-size="11" font-weight="800" fill="#13794f" letter-spacing="1.4">CAPACITY GAUGE</text>
+      <text x="410" y="43" font-size="9.5" fill="#5d6e66">recorded % = (sitting + standing) ÷ capacity × 100</text>
+
+      <!-- gauge segments: 0-100, 100-120, 120-300, 300-320 -->
+      <rect x="410" y="102" width="111" height="30" fill="#13794f"/>
+      <rect x="521" y="102" width="22" height="30" fill="#7fd6a8"/>
+      <rect x="543" y="102" width="200" height="30" fill="#e0a93e"/>
+      <rect x="743" y="102" width="22" height="30" fill="#c0392b"/>
+      <text x="465" y="121" font-size="9" font-weight="800" fill="#ffffff" text-anchor="middle">NORMAL</text>
+      <text x="643" y="121" font-size="9" font-weight="800" fill="#ffffff" text-anchor="middle">ANOMALY FLAG</text>
+
+      <g font-size="8.5" fill="#5d6e66">
+        <text x="410" y="148" text-anchor="middle">0%</text>
+        <text x="511" y="148" text-anchor="end">100%</text>
+        <text x="553" y="148" text-anchor="start">120%</text>
+        <text x="743" y="148" text-anchor="middle">300%</text>
+      </g>
+      <g stroke="#9db8aa" stroke-width="1">
+        <line x1="521" y1="132" x2="521" y2="139"/><line x1="543" y1="132" x2="543" y2="139"/><line x1="743" y1="132" x2="743" y2="139"/>
+      </g>
+
+      <!-- needle at 88% -->
+      <line x1="508" y1="94" x2="508" y2="136" stroke="#0b3d2c" stroke-width="2"/>
+      <path d="M508 140 l-5 -8 h10 z" fill="#0b3d2c"/>
+      <rect x="476" y="70" width="64" height="22" rx="6" fill="#0b3d2c"/>
+      <text x="508" y="85" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">88% · 35/40</text>
+
+      <g font-size="9.5" fill="#3f4a45">
+        <circle cx="414" cy="171" r="3.5" fill="#13794f"/><text x="424" y="174">0–100%  Normal — saved</text>
+        <circle cx="414" cy="197" r="3.5" fill="#e0a93e"/><text x="424" y="200">120%+  Anomaly flag — saved + audited</text>
+        <circle cx="414" cy="223" r="3.5" fill="#c0392b"/><text x="424" y="226">300%+  Rejected — 400 CAPACITY_EXCEEDED</text>
+      </g>
+      <rect x="410" y="253" width="356" height="28" rx="8" fill="#f4f8f6" stroke="#d7e5dd"/>
+      <text x="588" y="271" font-size="9.5" fill="#3f4a45" text-anchor="middle">Hard cap checked in count.service.ts — not in the client</text>
+
+      <!-- ===== Grace window ===== -->
+      <g filter="url(#s12sh)">
+        <rect x="784" y="0" width="372" height="300" rx="14" fill="#ffffff" stroke="#d7e5dd"/>
+      </g>
+      <text x="802" y="27" font-size="11" font-weight="800" fill="#13794f" letter-spacing="1.4">5-MINUTE EDIT WINDOW</text>
+      <text x="802" y="43" font-size="9.5" fill="#5d6e66">grace expires 300 s after the count is recorded</text>
+
+      <circle cx="878" cy="148" r="52" fill="none" stroke="#e8f2ec" stroke-width="10"/>
+      <circle cx="878" cy="148" r="52" fill="none" stroke="#13794f" stroke-width="10" stroke-linecap="round" stroke-dasharray="228 99" transform="rotate(-90 878 148)"/>
+      <text x="878" y="152" font-size="21" font-weight="800" fill="#0b3d2c" text-anchor="middle">05:00</text>
+      <text x="878" y="169" font-size="8.5" fill="#5d6e66" text-anchor="middle">grace remaining</text>
+
+      <g>
+        <circle cx="956" cy="104" r="3.5" fill="#13794f"/>
+        <text x="966" y="108" font-size="10.5" font-weight="700" fill="#13794f">Checker</text>
+        <text x="966" y="122" font-size="9.5" fill="#5d6e66">correct / void own count</text>
+
+        <circle cx="956" cy="146" r="3.5" fill="#b7791f"/>
+        <text x="966" y="150" font-size="10.5" font-weight="700" fill="#b7791f">After expiry</text>
+        <text x="966" y="164" font-size="9.5" fill="#5d6e66">government can edit</text>
+
+        <circle cx="956" cy="188" r="3.5" fill="#0b3d2c"/>
+        <text x="966" y="192" font-size="10.5" font-weight="700" fill="#0b3d2c">No timer job</text>
+        <text x="966" y="206" font-size="9.5" fill="#5d6e66">deadline checked on write</text>
+      </g>
+
+      <rect x="802" y="253" width="336" height="28" rx="8" fill="#f4f8f6" stroke="#d7e5dd"/>
+      <text x="970" y="271" font-size="9.5" fill="#3f4a45" text-anchor="middle">COUNT_GRACE_WINDOW_SECONDS = 300</text>
+    </svg>
   </div>
   <div class="pageno"><span><b>12</b> / 17</span><span class="bar"><i style="width:70.6%"></i></span></div>
 </section>
@@ -1428,16 +1800,129 @@
 <section class="slide">
   <div class="kicker">System Demonstration</div>
   <h2>How the App Works</h2>
-  <div class="steps">
-    <div class="step"><div class="n">1</div><b>Checker logs in</b><small>checks the assigned stop</small></div>
-    <div class="arrow-s">→</div>
-    <div class="step"><div class="n">2</div><b>Sends a count</b><small>seated and standing</small></div>
-    <div class="arrow-s">→</div>
-    <div class="step"><div class="n">3</div><b>Bus status updates</b><small>latest data saved</small></div>
-    <div class="arrow-s">→</div>
-    <div class="step"><div class="n">4</div><b>Passenger sees arrival</b><small>time and crowd level</small></div>
+  <div class="viz">
+    <svg viewBox="0 0 1156 360" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Flow mockup: checker submits a count, the backend updates live bus status, and the passenger sees an ETA and crowd badge">
+      <defs>
+        <filter id="s13sh" x="-8%" y="-8%" width="116%" height="120%">
+          <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#0b3d2c" flood-opacity="0.14"/>
+        </filter>
+        <linearGradient id="s13scr" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f2f8f5"/>
+        </linearGradient>
+        <linearGradient id="s13bar" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#e0a93e"/><stop offset="1" stop-color="#f0c674"/>
+        </linearGradient>
+      </defs>
+
+      <!-- ===== 1. Checker app ===== -->
+      <g filter="url(#s13sh)">
+        <rect x="0" y="0" width="330" height="360" rx="26" fill="#0b3d2c"/>
+        <rect x="12" y="12" width="306" height="336" rx="18" fill="url(#s13scr)"/>
+      </g>
+      <rect x="12" y="12" width="306" height="54" rx="18" fill="#13794f"/>
+      <rect x="12" y="48" width="306" height="18" fill="#13794f"/>
+      <text x="32" y="38" font-size="11" font-weight="800" fill="#ffffff" letter-spacing="1.3">POTHE · CHECKER</text>
+      <text x="32" y="54" font-size="9" fill="#d6f5e5">Count submission · 3-tap flow</text>
+
+      <text x="30" y="88" font-size="8.5" font-weight="700" fill="#5d6e66" letter-spacing="1.2">ASSIGNED STOP</text>
+      <text x="30" y="108" font-size="17" font-weight="800" fill="#0b3d2c">Khamarbari</text>
+      <rect x="30" y="118" width="188" height="22" rx="11" fill="#e3f5ec"/>
+      <text x="124" y="133" font-size="9" fill="#13794f" text-anchor="middle">Route 4 · Mirpur ↔ Motijheel</text>
+
+      <text x="30" y="164" font-size="11.5" fill="#3f4a45">Seated</text>
+      <rect x="200" y="148" width="100" height="26" rx="7" fill="#ffffff" stroke="#d7e5dd"/>
+      <text x="250" y="165" font-size="11" font-weight="700" fill="#0b3d2c" text-anchor="middle">−   24   +</text>
+
+      <text x="30" y="202" font-size="11.5" fill="#3f4a45">Standing</text>
+      <rect x="200" y="186" width="100" height="26" rx="7" fill="#ffffff" stroke="#d7e5dd"/>
+      <text x="250" y="203" font-size="11" font-weight="700" fill="#0b3d2c" text-anchor="middle">−   11   +</text>
+
+      <line x1="30" y1="220" x2="300" y2="220" stroke="#d7e5dd"/>
+      <text x="30" y="241" font-size="11.5" font-weight="700" fill="#0b3d2c">Total passengers</text>
+      <text x="300" y="242" font-size="14" font-weight="800" fill="#13794f" text-anchor="end">35 / 40</text>
+
+      <rect x="30" y="254" width="270" height="42" rx="10" fill="#13794f"/>
+      <text x="165" y="280" font-size="13" font-weight="800" fill="#ffffff" text-anchor="middle">Submit count</text>
+
+      <text x="165" y="316" font-size="9" font-weight="700" fill="#13794f" text-anchor="middle">✓ Geofence verified · 48 m from stop</text>
+      <text x="165" y="332" font-size="8.5" fill="#5d6e66" text-anchor="middle">Offline-safe · idempotency key attached</text>
+
+      <!-- arrow 1 -->
+      <line x1="340" y1="186" x2="376" y2="186" stroke="#13794f" stroke-width="2" stroke-dasharray="6 4"/>
+      <path d="M386 186 l-10 -6 v12 z" fill="#13794f"/>
+      <text x="363" y="162" font-size="9" font-weight="800" fill="#13794f" text-anchor="middle">POST</text>
+      <text x="363" y="174" font-size="9" font-weight="800" fill="#13794f" text-anchor="middle">/counts</text>
+
+      <!-- ===== 2. Live bus status ===== -->
+      <g filter="url(#s13sh)">
+        <rect x="396" y="24" width="358" height="312" rx="14" fill="#ffffff" stroke="#d7e5dd"/>
+      </g>
+      <rect x="396" y="24" width="358" height="52" rx="14" fill="#0b3d2c"/>
+      <rect x="396" y="60" width="358" height="16" fill="#0b3d2c"/>
+      <text x="416" y="45" font-size="11.5" font-weight="800" fill="#ffffff" letter-spacing="1.2">LIVE BUS STATUS</text>
+      <text x="416" y="62" font-size="9" fill="#9fd8bb">busLatestStatus read model</text>
+      <circle cx="726" cy="50" r="4.5" fill="#7fd6a8"/>
+      <circle cx="726" cy="50" r="8" fill="none" stroke="#7fd6a8" stroke-opacity="0.45"/>
+
+      <text x="416" y="101" font-size="14.5" font-weight="800" fill="#0b3d2c">Dhaka Metro-B 15-2456</text>
+      <text x="416" y="119" font-size="9.5" fill="#5d6e66">Route 4 · Mirpur 10 → Motijheel</text>
+      <line x1="416" y1="132" x2="734" y2="132" stroke="#e6efe9"/>
+
+      <text x="416" y="151" font-size="8.5" font-weight="700" fill="#5d6e66" letter-spacing="1.1">LAST CHECKPOINT</text>
+      <text x="416" y="168" font-size="11.5" font-weight="700" fill="#0b3d2c">Khamarbari · 2 min ago</text>
+
+      <text x="416" y="192" font-size="8.5" font-weight="700" fill="#5d6e66" letter-spacing="1.1">CROWD</text>
+      <text x="416" y="209" font-size="11.5" font-weight="800" fill="#b7791f">Moderate · 88%</text>
+      <rect x="416" y="218" width="220" height="12" rx="6" fill="#e8f2ec"/>
+      <rect x="416" y="218" width="194" height="12" rx="6" fill="url(#s13bar)"/>
+      <text x="648" y="229" font-size="9.5" fill="#5d6e66">35 / 40 seats</text>
+
+      <rect x="416" y="244" width="152" height="26" rx="8" fill="#e3f5ec"/>
+      <text x="492" y="261" font-size="9" font-weight="700" fill="#13794f" text-anchor="middle">✓ count persisted</text>
+      <rect x="576" y="244" width="158" height="26" rx="8" fill="#f4f8f6" stroke="#d7e5dd"/>
+      <text x="655" y="261" font-size="9" fill="#3f4a45" text-anchor="middle">anomaly: none</text>
+
+      <text x="416" y="294" font-size="9" fill="#5d6e66">Projection kept in sync from the latest valid count</text>
+      <text x="416" y="310" font-size="9" fill="#5d6e66">Powers discovery: “buses behind my stop”</text>
+
+      <!-- arrow 2 -->
+      <line x1="762" y1="186" x2="798" y2="186" stroke="#13794f" stroke-width="2" stroke-dasharray="6 4"/>
+      <path d="M808 186 l-10 -6 v12 z" fill="#13794f"/>
+      <text x="785" y="162" font-size="9" font-weight="800" fill="#13794f" text-anchor="middle">GET</text>
+      <text x="785" y="174" font-size="9" font-weight="800" fill="#13794f" text-anchor="middle">/discovery</text>
+
+      <!-- ===== 3. Passenger app ===== -->
+      <g filter="url(#s13sh)">
+        <rect x="820" y="0" width="336" height="360" rx="26" fill="#0b3d2c"/>
+        <rect x="832" y="12" width="312" height="336" rx="18" fill="url(#s13scr)"/>
+      </g>
+      <rect x="832" y="12" width="312" height="54" rx="18" fill="#13794f"/>
+      <rect x="832" y="48" width="312" height="18" fill="#13794f"/>
+      <text x="852" y="38" font-size="11" font-weight="800" fill="#ffffff" letter-spacing="1.3">POTHE · PASSENGER</text>
+      <text x="852" y="54" font-size="9" fill="#d6f5e5">Live bus &amp; ETA</text>
+
+      <text x="850" y="88" font-size="8.5" font-weight="700" fill="#5d6e66" letter-spacing="1.2">NEXT BUS</text>
+      <text x="850" y="141" font-size="52" font-weight="800" fill="#13794f">6</text>
+      <text x="888" y="141" font-size="16" font-weight="800" fill="#0b3d2c">min</text>
+      <text x="850" y="164" font-size="10.5" font-weight="700" fill="#0b3d2c">Mirpur 10 → Motijheel</text>
+
+      <rect x="850" y="180" width="130" height="28" rx="14" fill="#fdf1dd" stroke="#e0b268"/>
+      <text x="915" y="198" font-size="9.5" font-weight="700" fill="#b7791f" text-anchor="middle">Moderate · 88%</text>
+      <text x="992" y="199" font-size="9.5" fill="#5d6e66">5 seats free</text>
+
+      <rect x="850" y="222" width="276" height="62" rx="10" fill="#ffffff" stroke="#d7e5dd"/>
+      <text x="866" y="243" font-size="10.5" font-weight="700" fill="#0b3d2c">Next stop · Khamarbari</text>
+      <text x="866" y="260" font-size="9" fill="#5d6e66">Bus 1.2 km away · updated now</text>
+      <rect x="1062" y="236" width="48" height="20" rx="10" fill="#e3f5ec"/>
+      <text x="1086" y="250" font-size="8" font-weight="800" fill="#13794f" text-anchor="middle">LIVE</text>
+
+      <rect x="850" y="294" width="276" height="38" rx="9" fill="#13794f"/>
+      <text x="988" y="318" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">Track this bus</text>
+      <text x="988" y="346" font-size="8" fill="#5d6e66" text-anchor="middle">ETA via Google Distance Matrix · cached 15 min</text>
+    </svg>
   </div>
-  <div class="grid g2" style="margin-top:20px">
+
+  <div class="grid g2" style="margin-top:12px">
     <div class="card">
       <h3>What we will show</h3>
       <ul>
@@ -1466,7 +1951,7 @@
     <div class="card"><div class="stat">&lt; 50 ms</div><div class="stat-label">Indexed DB Queries</div></div>
   </div>
 
-  <table>
+  <table class="t-compact">
     <thead>
       <tr>
         <th style="width:26%">Test Suite</th>
@@ -1498,15 +1983,17 @@
     </tbody>
   </table>
 
-  <div class="findings-box">
-    <div>
-      <h4>Test Evidence</h4>
-      <p>Vitest suite output, Postman collection run reports, and a 32-case requirements traceability matrix.</p>
+  <div class="terminal" role="img" aria-label="Terminal report: Vitest 16 of 16 passed, Postman 53 of 53 verified, manual QA 32 of 32 passed, indexed database queries under 50 milliseconds">
+    <div class="terminal-bar">
+      <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+      <span class="terminal-title">pothe-backend — verification run</span>
     </div>
-    <div>
-      <h4>Key Finding</h4>
-      <p>Offline queue in Checker App can drop a failed count on permanent server/network error — logged as a priority fix.</p>
-    </div>
+    <pre><span class="dim">$</span> <span class="cmd">npm test -- --run</span>
+<span class="ok">✓</span> Vitest      5 suites · <span class="ok">16/16 PASSED</span>   <span class="dim">auth · roles · counts · geofence · indexes</span>
+<span class="ok">✓</span> Postman     <span class="ok">53/53 VERIFIED</span>          <span class="dim">all 11 modules · 401/403/400 negatives</span>
+<span class="ok">✓</span> Manual QA   <span class="ok">32/32 PASSED</span>            <span class="dim">EN/BN · online/offline · owner + gov</span>
+<span class="ok">✓</span> DB explain() <span class="ok">&lt; 50 ms</span> avg          <span class="dim">2dsphere + compound indexes · 0 COLLSCAN</span>
+<span class="warn">⚠</span> Offline queue can drop a failed count on permanent error <span class="dim">→ priority fix</span></pre>
   </div>
 
   <div class="pageno"><span><b>14</b> / 17</span><span class="bar"><i style="width:82.4%"></i></span></div>
@@ -1516,7 +2003,7 @@
 <section class="slide">
   <div class="kicker">Conclusion, Limitations &amp; Future Work</div>
   <h2>Conclusion, Limitations &amp; Future Work</h2>
-  <div class="grid g3" style="flex:1;align-content:start">
+  <div class="grid g3" style="align-content:start">
     <div class="card" style="border-top:5px solid var(--brand)">
       <h3 style="color:var(--brand)">Achievements</h3>
       <ul>
@@ -1544,6 +2031,102 @@
         <li>OpenAPI/Swagger docs for all 53 routes.</li>
       </ul>
     </div>
+  </div>
+  <div class="viz">
+    <svg viewBox="0 0 1156 320" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Roadmap timeline from v1.0 current release to v2.0 with atomic transactions, anti-spoofing, FCM push and OpenAPI documentation">
+      <defs>
+        <filter id="s15sh" x="-8%" y="-8%" width="116%" height="120%">
+          <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#0b3d2c" flood-opacity="0.09"/>
+        </filter>
+        <linearGradient id="s15now" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#0b3d2c"/><stop offset="1" stop-color="#13794f"/>
+        </linearGradient>
+        <linearGradient id="s15next" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#1d4f8a"/><stop offset="1" stop-color="#2563a8"/>
+        </linearGradient>
+      </defs>
+
+      <!-- ===== v1.0 ===== -->
+      <g filter="url(#s15sh)">
+        <rect x="0" y="0" width="430" height="320" rx="16" fill="#ffffff" stroke="#d7e5dd"/>
+      </g>
+      <rect x="0" y="0" width="430" height="58" rx="16" fill="url(#s15now)"/>
+      <rect x="0" y="42" width="430" height="16" fill="url(#s15now)"/>
+      <text x="22" y="28" font-size="15" font-weight="800" fill="#ffffff" letter-spacing="0.3">v1.0 · CURRENT</text>
+      <text x="22" y="46" font-size="9.5" fill="#bfe9d3">Shipped · live on Vercel</text>
+      <rect x="340" y="16" width="68" height="26" rx="13" fill="rgba(127,214,168,0.18)" stroke="#7fd6a8"/>
+      <text x="374" y="33" font-size="10" font-weight="800" fill="#d6f5e5" text-anchor="middle">NOW</text>
+
+      <circle cx="30" cy="88" r="8" fill="#e3f5ec" stroke="#8fd3b0"/>
+      <path d="M26.5 88 l2.7 2.7 l4.3 -5" fill="none" stroke="#13794f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="48" y="87" font-size="12.5" font-weight="700" fill="#0b3d2c">3 client apps</text>
+      <text x="48" y="103" font-size="9.5" fill="#5d6e66">Passenger + Checker Android · Admin web</text>
+
+      <circle cx="30" cy="141" r="8" fill="#e3f5ec" stroke="#8fd3b0"/>
+      <path d="M26.5 141 l2.7 2.7 l4.3 -5" fill="none" stroke="#13794f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="48" y="140" font-size="12.5" font-weight="700" fill="#0b3d2c">53 REST routes · 11 modules</text>
+      <text x="48" y="156" font-size="9.5" fill="#5d6e66">Express 4 · Zod · RBAC · rate limit</text>
+
+      <circle cx="30" cy="194" r="8" fill="#e3f5ec" stroke="#8fd3b0"/>
+      <path d="M26.5 194 l2.7 2.7 l4.3 -5" fill="none" stroke="#13794f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="48" y="193" font-size="12.5" font-weight="700" fill="#0b3d2c">16 MongoDB collections</text>
+      <text x="48" y="209" font-size="9.5" fill="#5d6e66">MongoDB Atlas M0 · ~50 indexes</text>
+
+      <circle cx="30" cy="247" r="8" fill="#e3f5ec" stroke="#8fd3b0"/>
+      <path d="M26.5 247 l2.7 2.7 l4.3 -5" fill="none" stroke="#13794f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="48" y="246" font-size="12.5" font-weight="700" fill="#0b3d2c">Human-checker sensing</text>
+      <text x="48" y="262" font-size="9.5" fill="#5d6e66">Geofence · capacity · duplicate · 5-min grace</text>
+
+      <rect x="20" y="282" width="390" height="24" rx="8" fill="#f4f8f6" stroke="#d7e5dd"/>
+      <text x="215" y="298" font-size="9" fill="#3f4a45" text-anchor="middle">Human-checker sensing deployed on the existing bus network</text>
+
+      <!-- ===== connector ===== -->
+      <line x1="446" y1="168" x2="692" y2="168" stroke="#13794f" stroke-width="2.5" stroke-dasharray="8 6"/>
+      <path d="M712 168 l-14 -7 v14 z" fill="#13794f"/>
+      <circle cx="446" cy="168" r="5" fill="#13794f"/>
+      <text x="579" y="139" font-size="10" font-weight="800" fill="#13794f" letter-spacing="1.4" text-anchor="middle">INCREMENTAL PATH</text>
+      <text x="579" y="192" font-size="10.5" fill="#3f4a45" text-anchor="middle">clients &amp; contracts preserved</text>
+      <text x="579" y="209" font-size="9.5" font-weight="700" fill="#b7791f" text-anchor="middle">0–4 weeks · no client rewrite</text>
+
+      <!-- ===== v2.0 ===== -->
+      <g filter="url(#s15sh)">
+        <rect x="726" y="0" width="430" height="320" rx="16" fill="#ffffff" stroke="#d7e5dd"/>
+      </g>
+      <rect x="726" y="0" width="430" height="58" rx="16" fill="url(#s15next)"/>
+      <rect x="726" y="42" width="430" height="16" fill="url(#s15next)"/>
+      <text x="748" y="28" font-size="15" font-weight="800" fill="#ffffff" letter-spacing="0.3">v2.0 · NEXT</text>
+      <text x="748" y="46" font-size="9.5" fill="#cfe0f5">Hardening + scale · same clients</text>
+      <rect x="1068" y="16" width="68" height="26" rx="13" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.45)"/>
+      <text x="1102" y="33" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">NEXT</text>
+
+      <g>
+        <circle cx="754" cy="82" r="11" fill="#2563a8"/>
+        <text x="754" y="86" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">1</text>
+        <text x="774" y="81" font-size="12.5" font-weight="700" fill="#0b3d2c">Atomic transactions</text>
+        <text x="774" y="97" font-size="9.5" fill="#5d6e66">count + status + audit in one write</text>
+      </g>
+      <g>
+        <circle cx="754" cy="135" r="11" fill="#2563a8"/>
+        <text x="754" y="139" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">2</text>
+        <text x="774" y="134" font-size="12.5" font-weight="700" fill="#0b3d2c">Anti-spoofing</text>
+        <text x="774" y="150" font-size="9.5" fill="#5d6e66">Play Integrity + signed requests</text>
+      </g>
+      <g>
+        <circle cx="754" cy="188" r="11" fill="#2563a8"/>
+        <text x="754" y="192" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">3</text>
+        <text x="774" y="187" font-size="12.5" font-weight="700" fill="#0b3d2c">FCM push notifications</text>
+        <text x="774" y="203" font-size="9.5" fill="#5d6e66">arrival &amp; complaint alerts</text>
+      </g>
+      <g>
+        <circle cx="754" cy="241" r="11" fill="#2563a8"/>
+        <text x="754" y="245" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">4</text>
+        <text x="774" y="240" font-size="12.5" font-weight="700" fill="#0b3d2c">OpenAPI / Swagger</text>
+        <text x="774" y="256" font-size="9.5" fill="#5d6e66">all 53 routes documented + CI check</text>
+      </g>
+
+      <rect x="746" y="282" width="390" height="24" rx="8" fill="#eef4fc" stroke="#c9d9ef"/>
+      <text x="941" y="298" font-size="9" fill="#1d4f8a" text-anchor="middle">Upgrade path from the technical risk register</text>
+    </svg>
   </div>
   <div class="pageno"><span><b>15</b> / 17</span><span class="bar"><i style="width:88.2%"></i></span></div>
 </section>
@@ -1794,7 +2377,7 @@
       const assignedSlots = new Set();
       const unmatchedFiles = [];
 
-      // Pass 1: Match by hint keyword (p08, p10, p11, 00-26-59, 00-27-48, 00-28-20)
+      // Pass 1: Match by hint keyword (p08, p10, p11, admin_overview, admin_routes, admin_complaints)
       files.forEach((file) => {
         const lower = file.name.toLowerCase();
         const matchCard = shotCards.find(
