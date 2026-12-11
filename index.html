@@ -265,6 +265,18 @@
     flex: 1;
     min-height: 0;
   }
+  .gallery-wrap > div {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .gallery-wrap > div > .shot-grid {
+    flex: 1;
+    min-height: 0;
+    grid-auto-rows: minmax(0, 1fr);
+  }
+  #ssToolbar { display: none !important; }
   .gallery-row-label {
     font-size: 12px;
     font-weight: 700;
@@ -300,7 +312,8 @@
     background: #0d1f19;
     border-radius: 13px;
     padding: 5px;
-    height: 170px;
+    flex: 1;
+    min-height: 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -311,7 +324,8 @@
     background: #eef4f1;
     border: 1px solid #d2e2da;
     border-radius: 10px;
-    height: 162px;
+    flex: 1;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -348,8 +362,8 @@
     display: block;
   }
   .browser-body .shot-img {
-    object-fit: cover;
-    object-position: top;
+    object-fit: contain;
+    object-position: center;
   }
   .shot-img.hidden { display: none; }
 
@@ -664,6 +678,27 @@
   .t-compact { font-size: 14.5px; }
   .t-compact th, .t-compact td { padding: 8px 12px; }
 
+  /* Slide 14: vertically balanced content block */
+  .center-block {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+  }
+  .center-block .terminal { margin-top: 0; }
+
+  /* Slide 16: centered contributor cards */
+  .contrib-grid {
+    flex: 1;
+    align-content: center;
+    gap: 18px;
+  }
+  .contrib-grid .card { padding: 24px 28px; }
+  .contrib-grid .card h3 { font-size: 20px; }
+  .contrib-grid .card li { font-size: 17.5px; margin-bottom: 9px; }
+
   /* Terminal / report card (Slide 14) */
   .terminal {
     margin-top: 10px;
@@ -729,7 +764,7 @@
       <div class="logo-badge bn">পথে</div>
       <div class="brand-name">POTHE</div>
     </div>
-    <div class="title-main" style="font-size:46px">Pothe: A Smart Public Transport<br>Tracking and Demand Prediction System</div>
+    <div class="title-main" style="font-size:46px">A Smart Public Transport<br>Tracking and Demand Prediction System</div>
     <p class="title-sub">A simple system that shows when the next bus will arrive and how crowded it is.</p>
     <div class="info-grid">
       <div class="info-card">
@@ -2100,7 +2135,8 @@
   <div class="kicker">Testing and Results</div>
   <h2>Testing &amp; Results</h2>
 
-  <div class="stats" style="margin-bottom:14px">
+  <div class="center-block">
+  <div class="stats">
     <div class="card"><div class="stat">16 / 16</div><div class="stat-label">Automated Tests Passed</div></div>
     <div class="card"><div class="stat">53 / 53</div><div class="stat-label">API Endpoints Verified</div></div>
     <div class="card"><div class="stat">32 / 32</div><div class="stat-label">Manual Test Cases Passed</div></div>
@@ -2150,6 +2186,7 @@
 <span class="ok">✓</span> Manual QA   <span class="ok">32/32 PASSED</span>            <span class="dim">EN/BN · online/offline · owner + gov</span>
 <span class="ok">✓</span> DB explain() <span class="ok">&lt; 50 ms</span> avg          <span class="dim">2dsphere + compound indexes · 0 COLLSCAN</span>
 <span class="warn">⚠</span> Offline queue can drop a failed count on permanent error <span class="dim">→ priority fix</span></pre>
+  </div>
   </div>
 
   <div class="pageno"><span><b>14</b> / 17</span><span class="bar"><i style="width:82.4%"></i></span></div>
@@ -2291,7 +2328,7 @@
 <section class="slide">
   <div class="kicker">Individual Contributions</div>
   <h2>Who Did What</h2>
-  <div class="grid g2">
+  <div class="grid g2 contrib-grid">
     <div class="card" style="border-top:5px solid var(--brand)">
       <h3>Al Rafayet Habib <span style="color:var(--muted);font-size:15px;font-weight:500">· 251-35-084</span></h3>
       <ul>
@@ -2330,6 +2367,7 @@
 
 <!-- ==================== SLIDE 17: QUESTIONS ==================== -->
 <section class="slide dark">
+  <div class="title-wrap">
   <div class="kicker">Questions</div>
   <p class="lead" style="color:#d6efe2;font-size:28px;margin-top:8px;font-weight:600">Any questions?</p>
   <div class="grid g3" style="margin-top:26px">
@@ -2345,6 +2383,7 @@
       <h3 style="color:var(--accent)">Testing</h3>
       <p style="color:#eaf7f0">What we tested and what is left</p>
     </div>
+  </div>
   </div>
   <div class="pageno"><span><b>17</b> / 17</span><span class="bar"><i style="width:100%"></i></span></div>
 </section>
